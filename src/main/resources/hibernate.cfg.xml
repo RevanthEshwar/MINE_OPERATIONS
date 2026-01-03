@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+ "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+ "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+  <session-factory>
+
+    <!-- JDBC Driver -->
+    <property name="hibernate.connection.driver_class">
+        com.mysql.cj.jdbc.Driver
+    </property>
+
+    <!-- Database URL -->
+    <property name="hibernate.connection.url">
+        jdbc:mysql://localhost:3306/minelogbook?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC
+    </property>
+
+    <!-- DB Credentials -->
+    <property name="hibernate.connection.username">root</property>
+    <property name="hibernate.connection.password">Revanth@123</property>
+
+    <!-- Hibernate Dialect -->
+    <property name="hibernate.dialect">
+        org.hibernate.dialect.MySQL8Dialect
+    </property>
+
+    <!-- Show SQL -->
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- IMPORTANT: Tables already exist -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+
+
+    <!-- Entity Mappings -->
+    <mapping class="com.minelog.entity.MineSite"/>
+    <mapping class="com.minelog.entity.Equipment"/>
+    <mapping class="com.minelog.entity.Worker"/>
+    <mapping class="com.minelog.entity.ShiftLog"/>
+    <mapping class="com.minelog.entity.ProductionLog"/>
+    <mapping class="com.minelog.entity.EquipmentUsage"/>
+    <mapping class="com.minelog.entity.SafetyIncident"/>
+
+  </session-factory>
+</hibernate-configuration>

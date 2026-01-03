@@ -1,0 +1,16 @@
+package com.minelog.main;
+import org.hibernate.Session;
+import com.minelog.util.HibernateUtil;
+
+public class RPT11_IncidentCostSummary {
+    public static void execute() {
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        s.createQuery(
+            "select mineId, sum(cost) from SafetyIncident group by mineId",
+            Object[].class
+        ).list().forEach(r ->
+            System.out.println("Mine:"+r[0]+" Cost:"+r[1])
+        );
+        s.close();
+    }
+}
